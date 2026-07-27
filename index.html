@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneZone – Premium Mobile & Accessories</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>" />
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="#" class="logo" onclick="showPage('home')">PHONE<span>ZONE</span></a>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('products')">Products</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+
+  <div class="nav-search-wrap">
+    <input type="text" id="nav-search-input" class="nav-search-input" placeholder="🔍 Search products..." onkeydown="if(event.key==='Enter'){searchFromNav()}" />
+  </div>
+
+  <div class="nav-actions">
+    <div id="nav-guest">
+      <a href="#" class="btn-outline" style="padding:0.4rem 1rem;font-size:0.82rem;" onclick="showPage('login')">Login</a>
+      <a href="#" class="btn-primary" style="padding:0.4rem 1rem;font-size:0.82rem;margin-left:0.5rem;" onclick="showPage('signup')">Sign Up</a>
+    </div>
+    <div id="nav-user" style="display:none;align-items:center;gap:0.8rem;position:relative;">
+      <button id="nav-username" onclick="toggleUserMenu(event)" style="background:none;border:none;color:var(--gold);font-size:0.85rem;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;display:flex;align-items:center;gap:0.3rem;"><span id="nav-username-text">👤 User</span> <span style="font-size:0.7rem;">▾</span></button>
+      <div id="user-dropdown" class="user-dropdown">
+        <a href="#" onclick="showPage('profile')">🙍 My Profile</a>
+        <a href="#" onclick="showPage('myorders')">📦 My Orders</a>
+        <a href="#" onclick="showPage('track')">🔍 Track Order</a>
+        <div class="user-dropdown-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:var(--danger);">🚪 Logout</a>
+      </div>
+    </div>
+    <a href="#" class="cart-btn" onclick="showPage('cart')">
+      🛒 Cart <span class="cart-count">0</span>
+    </a>
+    <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+  </div>
+</nav>
+
+<!-- ===== MOBILE NAV ===== -->
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#" onclick="showPage('home')">Home</a>
+  <a href="#" onclick="showPage('products')">Products</a>
+  <a href="#" onclick="showPage('about')">About</a>
+  <a href="#" onclick="showPage('contact')">Contact</a>
+  <a href="#" onclick="showPage('cart')">🛒 Cart</a>
+  <a href="#" onclick="showPage('track')">🔍 Track Order</a>
+  <a href="#" id="mobile-orders-link" onclick="showPage('myorders')" style="display:none;">📦 My Orders</a>
+  <a href="#" id="mobile-profile-link" onclick="showPage('profile')" style="display:none;">🙍 My Profile</a>
+  <a href="#" id="mobile-login-link" onclick="showPage('login')">Login</a>
+  <a href="#" id="mobile-signup-link" onclick="showPage('signup')" style="color:var(--gold);">Sign Up</a>
+  <a href="#" id="mobile-logout-link" onclick="logoutUser()" style="display:none;color:var(--danger);">Logout</a>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span class="toast-msg"></span>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: HOME                                             -->
+<!-- ===================================================== -->
+<div class="page" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ Next-Gen Technology</div>
+      <h1>The Future of<br/><span class="gold">Mobile</span> Is Here</h1>
+      <p>Discover the world's finest smartphones, accessories, tablets & smartwatches — curated for the tech-forward generation.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showPage('products')">Shop Now</a>
+        <a href="#" class="btn-outline" onclick="showPage('about')">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Shipping $500+</div></div>
+  </div>
+
+  <section class="reviews-section">
+    <div class="section">
+      <div class="section-title">Customer <span class="gold">Reviews</span></div>
+      <div class="section-sub">Real experiences from shoppers who trust PhoneZone for premium tech.</div>
+      <div class="divider"></div>
+
+      <div class="review-summary">
+        <div class="review-summary-card">
+          <div class="review-score" id="review-average">4.9</div>
+          <div class="review-stars">★★★★★</div>
+          <p id="review-count">Based on 3 verified reviews</p>
+        </div>
+
+        <div class="review-form-card">
+          <form onsubmit="event.preventDefault(); submitReview();">
+            <div class="form-group">
+              <label for="review-name">Your name</label>
+              <input id="review-name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="review-rating">Rating</label>
+              <select id="review-rating">
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="review-comment">Your review</label>
+              <textarea id="review-comment" placeholder="Tell us about your experience" required></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Submit Review</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="showPage('home')">PHONE<span>ZONE</span></a>
+        <p>Your ultimate destination for premium smartphones, accessories, tablets and wearables. Quality tech, delivered fast.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#" onclick="currentCategory='smartphones'; showPage('products')">Smartphones</a></li>
+          <li><a href="#" onclick="currentCategory='tablets'; showPage('products')">Tablets</a></li>
+          <li><a href="#" onclick="currentCategory='smartwatches'; showPage('products')">Smartwatches</a></li>
+          <li><a href="#" onclick="currentCategory='earbuds'; showPage('products')">Earbuds</a></li>
+          <li><a href="#" onclick="currentCategory='headphones'; showPage('products')">Headphones</a></li>
+          <li><a href="#" onclick="currentCategory='all'; showPage('products')">View All →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('track')">Track Order</a></li>
+          <li><a href="#" onclick="showPage('myorders')">My Orders</a></li>
+          <li><a href="#" onclick="showPage('profile')">My Profile</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PhoneZone Ghana. All rights reserved. Prices in GHS.</div>
+  </footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: PRODUCTS                                         -->
+<!-- ===================================================== -->
+<div class="page" id="page-products">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>Products</div>
+    <div class="section-title">Our <span class="gold">Products</span></div>
+    <div class="section-sub">Premium tech for every lifestyle</div>
+    <div class="divider"></div>
+
+    <!-- Product Search -->
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="products-search-input" class="search-input" placeholder="Search products, brands, categories..." oninput="onProductsSearchInput(this.value)" />
+    </div>
+
+    <!-- Category Filter (rendered dynamically by JS from CATEGORIES) -->
+    <div class="categories-grid" id="category-cards" style="margin-bottom:2rem;"></div>
+
+    <!-- Sort Bar -->
+    <div class="filter-bar">
+      <select class="filter-select" onchange="currentSort=this.value; renderProducts()">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+      <span class="results-count" id="results-count"></span>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div>
+  </footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: PRODUCT DETAIL                                   -->
+<!-- ===================================================== -->
+<div class="page" id="page-detail">
+  <div class="section">
+    <div class="breadcrumb">
+      <a href="#" onclick="showPage('home')">Home</a><span>/</span>
+      <a href="#" onclick="showPage('products')">Products</a><span>/</span>
+      <span id="detail-breadcrumb-name">Product</span>
+    </div>
+
+    <div class="product-detail-grid">
+      <div class="product-detail-img" id="detail-emoji">📱</div>
+      <div class="product-detail-info">
+        <div class="product-detail-brand" id="detail-brand">Brand</div>
+        <h1 class="product-detail-name" id="detail-name">Product Name</h1>
+        <div class="product-detail-price" id="detail-price">$0</div>
+        <p class="product-detail-desc" id="detail-desc">Description</p>
+
+        <div class="specs-list" id="detail-specs"></div>
+
+        <div class="product-review-section">
+          <div class="section-title" style="font-size:1.2rem;margin-bottom:0.5rem;">Product <span class="gold">Reviews</span></div>
+          <div class="review-summary-inline">
+            <div class="review-score" id="detail-review-average">0.0</div>
+            <div class="review-stars">★★★★★</div>
+            <p id="detail-review-count">Be the first to review this product</p>
+          </div>
+
+          <form onsubmit="event.preventDefault(); submitProductReview();" style="margin-top:1rem;">
+            <div class="form-group">
+              <label for="detail-review-name">Your name</label>
+              <input id="detail-review-name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="detail-review-rating">Rating</label>
+              <select id="detail-review-rating">
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="detail-review-comment">Your review</label>
+              <textarea id="detail-review-comment" placeholder="Share your experience with this product" required></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Submit Review</button>
+          </form>
+
+          <div class="review-list" id="detail-review-list" style="margin-top:1.2rem;"></div>
+        </div>
+
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="detail-qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+          <span style="color:var(--gray);font-size:0.85rem;">In stock</span>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="addToCart(currentProduct.id, currentQty)">🛒 Add to Cart</button>
+          <button class="btn-outline" onclick="addToCart(currentProduct.id, currentQty); showPage('cart')">Buy Now</button>
+        </div>
+
+        <div style="margin-top:1.5rem;padding:1rem;background:var(--dark2);border-radius:8px;border:1px solid var(--dark3);">
+          <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+            <span style="font-size:0.85rem;color:var(--gray);">🚚 Free shipping over $500</span>
+            <span style="font-size:0.85rem;color:var(--gray);">🔄 30-day returns</span>
+            <span style="font-size:0.85rem;color:var(--gray);">🛡️ 1 year warranty</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div>
+  </footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: CART                                             -->
+<!-- ===================================================== -->
+<div class="page" id="page-cart">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>Cart</div>
+    <div class="section-title">Your <span class="gold">Cart</span></div>
+    <div class="divider"></div>
+
+    <!-- Empty Cart -->
+    <div id="cart-empty" style="display:none;" class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p style="margin-bottom:2rem;">Looks like you haven't added anything yet.</p>
+      <a href="#" class="btn-primary" onclick="showPage('products')">Start Shopping</a>
+    </div>
+
+    <!-- Filled Cart -->
+    <div id="cart-filled" class="cart-grid" style="display:none;">
+      <div>
+        <div id="cart-items"></div>
+        <a href="#" class="btn-outline" onclick="showPage('products')" style="display:inline-block;margin-top:1rem;">← Continue Shopping</a>
+      </div>
+      <div class="order-summary">
+        <div class="summary-title">ORDER SUMMARY</div>
+        <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="cart-shipping">$0</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="cart-tax">$0</span></div>
+        <div class="summary-total"><span>Total</span><span class="summary-total-price" id="cart-total">$0</span></div>
+        <button class="btn-primary" style="width:100%;margin-top:1.5rem;" onclick="showPage('checkout')">Proceed to Checkout →</button>
+        <p style="text-align:center;font-size:0.75rem;color:var(--gray);margin-top:1rem;">🔒 Secure checkout. Your data is protected.</p>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div></footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: TRACK ORDER                                      -->
+<!-- ===================================================== -->
+<div class="page" id="page-track">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>Track Order</div>
+    <div class="section-title">Track Your <span class="gold">Order</span></div>
+    <div class="section-sub">Enter your Order ID to see its current status</div>
+    <div class="divider"></div>
+
+    <div class="track-search-box">
+      <input type="text" id="track-order-id" placeholder="e.g. PZ-1728312345678 or ORD-0001" />
+      <button class="btn-primary" onclick="trackOrder()">🔍 Track</button>
+    </div>
+
+    <div id="track-result" style="display:none;margin-top:2rem;max-width:640px;"></div>
+  </div>
+  <footer><div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div></footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: MY ORDERS (ORDER HISTORY)                        -->
+<!-- ===================================================== -->
+<div class="page" id="page-myorders">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>My Orders</div>
+    <div class="section-title">Order <span class="gold">History</span></div>
+    <div class="section-sub">All the orders you've placed with PhoneZone</div>
+    <div class="divider"></div>
+
+    <div id="myorders-list" style="max-width:760px;"></div>
+  </div>
+  <footer><div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div></footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: MY PROFILE                                       -->
+<!-- ===================================================== -->
+<div class="page" id="page-profile">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>My Profile</div>
+    <div class="section-title">Manage Your <span class="gold">Profile</span></div>
+    <div class="section-sub">Update your personal information</div>
+    <div class="divider"></div>
+
+    <div class="profile-grid">
+      <div class="form-section" style="margin-bottom:0;">
+        <div id="profile-error" class="auth-error" style="display:none;"></div>
+
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" id="profile-fname" placeholder="John" /></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="profile-lname" placeholder="Doe" /></div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="profile-email" disabled style="opacity:0.6;cursor:not-allowed;" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="profile-phone" placeholder="+233 24 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>New Password <span style="color:var(--gray);font-weight:400;">(leave blank to keep current)</span></label>
+          <input type="password" id="profile-newpass" placeholder="Enter a new password" />
+        </div>
+        <button class="btn-primary" onclick="saveProfile()">💾 Save Changes</button>
+      </div>
+
+      <div class="order-summary" style="height:fit-content;">
+        <div class="summary-title">ACCOUNT OVERVIEW</div>
+        <div class="summary-row"><span>Total Orders</span><span id="profile-order-count" style="color:var(--gold);font-weight:700;">0</span></div>
+        <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.7rem;">
+          <a href="#" class="btn-outline" style="text-align:center;" onclick="showPage('myorders')">📦 View Order History</a>
+          <a href="#" class="btn-outline" style="text-align:center;" onclick="showPage('track')">🔍 Track an Order</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom">© 2026 PhoneZone. All rights reserved.</div></footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: CHECKOUT                                         -->
+<!-- ===================================================== -->
+<div class="page" id="page-checkout">
+  <div class="section">
+    <div class="breadcrumb">
+      <a href="#" onclick="showPage('home')">Home</a><span>/</span>
+      <a href="#" onclick="showPage('cart')">Cart</a><span>/</span>Checkout
+    </div>
+    <div class="section-title">Secure <span class="gold">Checkout</span></div>
+    <div class="divider"></div>
+
+    <div class="checkout-grid">
+      <div>
+        <!-- Shipping Info -->
+        <div class="form-section">
+          <div class="form-section-title">📦 SHIPPING INFORMATION</div>
+          <div class="form-row">
+            <div class="form-group"><label>First Name *</label><input type="text" id="fname" placeholder="John" /></div>
+            <div class="form-group"><label>Last Name *</label><input type="text" id="lname" placeholder="Doe" /></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="email" placeholder="john@example.com" /></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000" /></div>
+          <div class="form-group"><label>Address</label><input type="text" placeholder="123 Main Street" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>City</label><input type="text" placeholder="GHANA" /></div>
+            <div class="form-group"><label>ZIP Code</label><input type="text" placeholder="group24" /></div>
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <select>
+              <option selected>Ghana</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Nigeria</option>
+              <option>South Africa</option>
+              <option>Australia</option>
+              <option>Germany</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-section">
+          <div class="form-section-title">💳 PAYMENT METHOD</div>
+
+          <!-- Payment Tabs -->
+          <div class="payment-tabs">
+            <button class="pay-tab active" onclick="switchPayTab('momo', this)">
+              <span class="pay-tab-icon">📱</span> MTN MoMo
+            </button>
+            <button class="pay-tab" onclick="switchPayTab('card', this)">
+              <span class="pay-tab-icon">💳</span> Debit/Credit Card
+            </button>
+            <button class="pay-tab" onclick="switchPayTab('cash', this)">
+              <span class="pay-tab-icon">💵</span> Cash on Delivery
+            </button>
+          </div>
+
+          <!-- MTN MOMO PANEL -->
+          <div id="pay-momo" class="pay-panel active">
+            <div class="momo-header">
+              <div class="momo-logo">
+                <div class="momo-logo-icon">★</div>
+                <div>
+                  <div class="momo-logo-title">MTN Mobile Money</div>
+                  <div class="momo-logo-sub">Fast · Secure · Instant</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="momo-steps">
+              <div class="momo-step">
+                <div class="momo-step-num">1</div>
+                <div class="momo-step-text">Enter your MTN MoMo registered number</div>
+              </div>
+              <div class="momo-step">
+                <div class="momo-step-num">2</div>
+                <div class="momo-step-text">You'll receive a prompt on your phone</div>
+              </div>
+              <div class="momo-step">
+                <div class="momo-step-num">3</div>
+                <div class="momo-step-text">Enter your PIN to confirm payment</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:1.5rem;">
+              <label>MTN MoMo Number *</label>
+              <div class="momo-input-wrap">
+                <span class="momo-prefix">🇬🇭 +233</span>
+                <input type="tel" id="momo-number" placeholder="24 000 0000" maxlength="9"
+                  oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+              </div>
+              <span class="momo-hint">Enter your 9-digit MTN number (e.g. 244123456)</span>
+            </div>
+
+            <div class="form-group">
+              <label>Account Name</label>
+              <input type="text" id="momo-name" placeholder="Name on MoMo account" />
+            </div>
+
+            <div class="momo-networks">
+              <div class="momo-network-label">Also accepted:</div>
+              <div class="momo-network-badges">
+                <span class="network-badge mtn-active">MTN ★</span>
+                <span class="network-badge">Vodafone</span>
+                <span class="network-badge">AirtelTigo</span>
+              </div>
+            </div>
+
+            <div class="momo-info-box">
+              <span>⚡</span>
+              <span>Payment prompt will be sent to your phone within <strong>30 seconds</strong> of placing your order.</span>
+            </div>
+          </div>
+
+          <!-- CARD PANEL -->
+          <div id="pay-card" class="pay-panel">
+            <div class="form-group"><label>Cardholder Name</label><input type="text" id="card-name" placeholder="John Doe" /></div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <div style="position:relative;">
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"
+                  oninput="formatCardNumber(this)" style="padding-right:3.5rem;" />
+                <span style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:1.2rem;" id="card-type-icon">💳</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Expiry Date</label><input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" /></div>
+              <div class="form-group"><label>CVV</label><input type="password" id="card-cvv" placeholder="•••" maxlength="4" /></div>
+            </div>
+            <div class="card-brands">
+              <span>Accepted:</span>
+              <span class="card-brand">VISA</span>
+              <span class="card-brand">MC</span>
+              <span class="card-brand">AMEX</span>
+            </div>
+          </div>
+
+          <!-- CASH PANEL -->
+          <div id="pay-cash" class="pay-panel">
+            <div class="cash-box">
+              <div style="font-size:3rem;margin-bottom:1rem;">💵</div>
+              <h3 style="margin-bottom:0.5rem;font-family:'Orbitron',sans-serif;font-size:1rem;">Cash on Delivery</h3>
+              <p style="color:var(--gray);font-size:0.9rem;line-height:1.7;">Pay in cash when your order arrives. Our delivery agent will collect the exact amount. Please have the correct change ready.</p>
+              <div class="cash-note">
+                <span>⚠️</span>
+                <span>Cash on Delivery available within <strong>sunyani & Greater kumasi</strong> only. Additional GHS 5 handling fee applies.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="summary-title">YOUR ORDER</div>
+        <div id="checkout-items"></div>
+        <div class="summary-row" style="margin-top:0.5rem;"><span>Subtotal</span><span id="checkout-subtotal">$0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">$0</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="checkout-tax">$0</span></div>
+        <div class="summary-total"><span>Total</span><span class="summary-total-price" id="checkout-total">$0</span></div>
+
+        <!-- Active payment method indicator -->
+        <div id="active-pay-method" style="margin-top:1rem;padding:0.7rem;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:6px;font-size:0.82rem;color:var(--gold);text-align:center;">
+          📱 Paying via MTN Mobile Money
+        </div>
+
+        <button class="btn-primary" style="width:100%;margin-top:1rem;" onclick="placeOrder()">🎉 Place Order</button>
+        <p style="text-align:center;font-size:0.75rem;color:var(--gray);margin-top:1rem;">🔒 256-bit SSL encrypted. Your info is safe.</p>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom">© 2025 PhoneZone. All rights reserved.</div></footer>
+</div>
+
+<!-- MoMo Processing Modal -->
+<div id="momo-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:var(--dark2);border:1px solid var(--gold-dark);border-radius:16px;padding:2.5rem;max-width:360px;width:90%;text-align:center;">
+    <div id="momo-modal-spinner" style="font-size:3rem;margin-bottom:1rem;animation:spin 1s linear infinite;">⌛</div>
+    <div id="momo-modal-icon" style="font-size:3rem;margin-bottom:1rem;display:none;">✅</div>
+    <h3 id="momo-modal-title" style="font-family:'Orbitron',sans-serif;font-size:1rem;margin-bottom:0.5rem;color:var(--gold);">Sending Prompt...</h3>
+    <p id="momo-modal-msg" style="color:var(--gray);font-size:0.9rem;line-height:1.6;">A payment prompt is being sent to your MTN MoMo number. Please check your phone.</p>
+    <div id="momo-modal-btn" style="display:none;margin-top:1.5rem;">
+      <button class="btn-primary" onclick="closeMomoModal()">Done ✓</button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Payment Tabs */
+.payment-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.pay-tab {
+  flex: 1;
+  min-width: 100px;
+  background: var(--dark3);
+  border: 1px solid var(--dark3);
+  color: var(--gray);
+  padding: 0.7rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+.pay-tab:hover { border-color: var(--gold-dark); color: var(--light); }
+.pay-tab.active { background: rgba(212,175,55,0.12); border-color: var(--gold-dark); color: var(--gold); }
+.pay-tab-icon { font-size: 1rem; }
+
+/* Pay Panels */
+.pay-panel { display: none; }
+.pay-panel.active { display: block; }
+
+/* MoMo Header */
+.momo-header {
+  background: linear-gradient(135deg, #FFCC00 0%, #FFA500 100%);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.momo-logo { display: flex; align-items: center; gap: 1rem; }
+.momo-logo-icon {
+  width: 44px; height: 44px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: #000; font-weight: 900;
+}
+.momo-logo-title { font-weight: 800; color: #000; font-size: 1rem; }
+.momo-logo-sub { font-size: 0.75rem; color: rgba(0,0,0,0.6); }
+
+/* Steps */
+.momo-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+.momo-step {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+.momo-step-num {
+  width: 24px; height: 24px;
+  background: rgba(255,204,0,0.15);
+  border: 1px solid rgba(255,204,0,0.3);
+  color: #FFCC00;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+}
+
+/* MoMo Input */
+.momo-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--dark3);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.momo-input-wrap:focus-within { border-color: #FFCC00; }
+.momo-prefix {
+  padding: 0.75rem 0.8rem;
+  font-size: 0.85rem;
+  color: #FFCC00;
+  background: rgba(255,204,0,0.08);
+  border-right: 1px solid rgba(255,204,0,0.15);
+  white-space: nowrap;
+}
+.momo-input-wrap input {
+  background: transparent !important;
+  border: none !important;
+  flex: 1;
+  padding: 0.75rem 1rem !important;
+}
+.momo-hint { font-size: 0.75rem; color: var(--gray); margin-top: 0.4rem; display: block; }
+
+/* Networks */
+.momo-networks { display: flex; align-items: center; gap: 0.8rem; margin: 1rem 0; flex-wrap: wrap; }
+.momo-network-label { font-size: 0.8rem; color: var(--gray); }
+.momo-network-badges { display: flex; gap: 0.5rem; }
+.network-badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--dark3);
+  border: 1px solid var(--dark3);
+  color: var(--gray);
+}
+.network-badge.mtn-active {
+  background: rgba(255,204,0,0.12);
+  border-color: rgba(255,204,0,0.3);
+  color: #FFCC00;
+}
+
+/* MoMo Info Box */
+.momo-info-box {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  background: rgba(255,204,0,0.06);
+  border: 1px solid rgba(255,204,0,0.15);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--gray);
+  margin-top: 1rem;
+}
+
+/* Card brands */
+.card-brands { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.8rem; color: var(--gray); }
+.card-brand {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--dark3);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--light);
+}
+
+/* Cash Box */
+.cash-box {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--dark3);
+  border-radius: 10px;
+}
+.cash-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  background: rgba(212,175,55,0.06);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--gray);
+  margin-top: 1.5rem;
+  text-align: left;
+}
+</style>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: ABOUT                                            -->
+<!-- ===================================================== -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>About Us</div>
+    <div class="section-title">About <span class="gold">PhoneZone</span></div>
+    <div class="section-sub">Our story, mission and team</div>
+    <div class="divider"></div>
+
+    <div class="about-grid">
+      <div>
+        <h2 style="font-family:'Orbitron',sans-serif;font-size:1.5rem;margin-bottom:1rem;">We Bring You <span style="color:var(--gold)">Tomorrow's Tech</span> Today</h2>
+        <p style="color:var(--gray);line-height:1.9;margin-bottom:1.5rem;">Founded in 2026, PhoneZone started as a small tech shop with a big dream — to make the world's best mobile technology accessible to everyone. Today, we serve over 50,000 happy customers across 30+ countries.</p>
+        <p style="color:var(--gray);line-height:1.9;margin-bottom:1.5rem;">We carefully curate every product we sell, partnering directly with Apple, Samsung, Google, and other leading brands to ensure authenticity, competitive pricing, and warranty protection on every purchase.</p>
+        <p style="color:var(--gray);line-height:1.9;">Our team of tech enthusiasts tests every device before it hits our shelves, so you get expert-vetted recommendations you can trust.</p>
+      </div>
+      <div class="about-visual">📱</div>
+    </div>
+
+    <!-- Values -->
+    <div class="section-title">Our <span class="gold">Values</span></div>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:4rem;">
+      <div style="background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;padding:1.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🏆</div>
+        <h3 style="margin-bottom:0.5rem;font-size:1rem;">Authenticity</h3>
+        <p style="color:var(--gray);font-size:0.85rem;">100% genuine products. No fakes, no grey market devices.</p>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;padding:1.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">💡</div>
+        <h3 style="margin-bottom:0.5rem;font-size:1rem;">Expert Knowledge</h3>
+        <p style="color:var(--gray);font-size:0.85rem;">Our team tests and reviews every product we carry.</p>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;padding:1.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🚀</div>
+        <h3 style="margin-bottom:0.5rem;font-size:1rem;">Fast Delivery</h3>
+        <p style="color:var(--gray);font-size:0.85rem;">Same-day dispatch on orders placed before 2pm.</p>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;padding:1.5rem;text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🛡️</div>
+        <h3 style="margin-bottom:0.5rem;font-size:1rem;">Warranty</h3>
+        <p style="color:var(--gray);font-size:0.85rem;">Full manufacturer warranty on every product.</p>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="section-title">Meet the <span class="gold">Team</span></div>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">👨‍💼</div><div class="team-name">Amponsah Maxwell</div><div class="team-role">Group member</div></div>
+      <div class="team-card"><div class="team-avatar">👩‍💻</div><div class="team-name">Osei Frank</div><div class="team-role">Group member</div></div>
+      <div class="team-card"><div class="team-avatar">👨‍🎨</div><div class="team-name">John Koyah</div><div class="team-role">Group member</div></div>
+      <div class="team-card"><div class="team-avatar">👩‍📊</div><div class="team-name">Usman Umar Faruk</div><div class="team-role">Group member</div></div>
+      <div class="team-card"><div class="team-avator">👨‍💼</div><div class="team-name">Adu Gabriel</div><div class="team-role">Group member</div></div>
+      <div class="team-card"><div class="team-avatar">👨‍💼</div><div class="team-name">Frimpong Nana Antwi Osei michael</div><div class="team-role">Group member</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="showPage('home')">PHONE<span>ZONE</span></a>
+        <p>Your ultimate destination for premium smartphones and accessories.</p>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('products')">Products</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2025 PhoneZone. All rights reserved.</div>
+  </footer>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: CONTACT                                          -->
+<!-- ===================================================== -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>/</span>Contact</div>
+    <div class="section-title">Get in <span class="gold">Touch</span></div>
+    <div class="section-sub">We'd love to hear from you</div>
+    <div class="divider"></div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail"><h4>Our Location</h4><p>123 Tech Avenue, Kumasi Santasi, Ghana</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail"><h4>Phone</h4><p>+233 20 123 4567</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-detail"><h4>Email</h4><p>phonezone12@gmail.com</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail"><h4>Business Hours</h4><p>Mon–Fri: 8am – 6pm<br/>Sat: 9am – 4pm</p></div>
+        </div>
+        <div style="margin-top:2rem;padding:1.5rem;background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;">
+          <h4 style="margin-bottom:0.8rem;color:var(--gold);">Follow Us</h4>
+          <div style="display:flex;gap:1rem;">
+            <span style="font-size:1.5rem;cursor:pointer;">📘</span>
+            <span style="font-size:1.5rem;cursor:pointer;">📸</span>
+            <span style="font-size:1.5rem;cursor:pointer;">🐦</span>
+            <span style="font-size:1.5rem;cursor:pointer;">▶️</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:1.5rem;">SEND US A MESSAGE</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" id="c-name" placeholder="John Doe" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="c-email" placeholder="john@example.com" /></div>
+        </div>
+        <div class="form-group"><label>Subject</label>
+          <select id="c-subject">
+            <option>Product Inquiry</option>
+            <option>Order Support</option>
+            <option>Returns & Refunds</option>
+            <option>Partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea id="c-msg" placeholder="Tell us how we can help..."></textarea></div>
+        <button class="btn-primary" onclick="sendMessage()" style="width:100%;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" onclick="showPage('home')">PHONE<span>ZONE</span></a>
+        <p>Your ultimate destination for premium smartphones and accessories.</p>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('products')">Products</a></li>
+        <li><a href="#" onclick="showPage('about')">About</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© 2025 PhoneZone. All rights reserved.</div>
+  </footer>
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- PAGE: LOGIN                                            -->
+<!-- ===================================================== -->
+<div class="page active" id="page-login">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo" onclick="showPage('home')">PHONE<span>ZONE</span></div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-sub">Sign in to your PhoneZone account</p>
+
+      <div id="login-error" class="auth-error" style="display:none;"></div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="frank@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="login-pass" placeholder="Enter your password" />
+          <button class="pass-toggle" onclick="togglePass('login-pass', this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-remember">
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+          <input type="checkbox" id="remember-me" style="accent-color:var(--gold);" /> Remember me
+        </label>
+        <a href="#" style="color:var(--gold);font-size:0.85rem;">Forgot password?</a>
+      </div>
+      <button class="btn-primary auth-btn" onclick="loginUser()">Sign In →</button>
+
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="socialLogin('Google')">🔵 Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')">🔷 Facebook</button>
+      </div>
+
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('signup')">Create Account</a></p>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-visual-content">
+        <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold);margin-bottom:0.3rem;">PHONE<span style="color:var(--white)">ZONE</span></div>
+        <p style="color:var(--gray);font-size:0.85rem;margin-bottom:2rem;letter-spacing:2px;text-transform:uppercase;">Premium Mobile Store</p>
+        <div style="font-size:5rem;margin-bottom:1.5rem;">📱</div>
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-bottom:1rem;">Your Tech,<br/><span style="color:var(--gold)">Your Account</span></h3>
+        <ul class="auth-perks">
+          <li>✅ Track your orders in real-time</li>
+          <li>✅ Save your favourite products</li>
+          <li>✅ Faster checkout every time</li>
+          <li>✅ Exclusive member deals & offers</li>
+          <li>✅ 500+ premium products available</li>
+        </ul>
+        <div style="margin-top:2rem;padding:1rem;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.2);border-radius:8px;font-size:0.82rem;color:var(--gray);">
+          🆕 New here? <a href="#" onclick="showPage('signup')" style="color:var(--gold);font-weight:600;">Create a free account</a> and get GHS 20 off your first order!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- PAGE: SIGNUP                                           -->
+<!-- ===================================================== -->
+<div class="page" id="page-signup">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo" onclick="showPage('home')">PHONE<span>ZONE</span></div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join PhoneZone and shop smarter</p>
+
+      <div id="signup-error" class="auth-error" style="display:none;"></div>
+      <div id="signup-success" class="auth-success" style="display:none;"></div>
+
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="su-fname" placeholder="John" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="su-lname" placeholder="Doe" /></div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="su-email" placeholder="john@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="su-phone" placeholder="+233 24 000 0000" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="su-pass" placeholder="Create a strong password" oninput="checkPasswordStrength(this.value)" />
+          <button class="pass-toggle" onclick="togglePass('su-pass', this)">👁</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <span class="strength-label" id="strength-label"></span>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="su-pass2" placeholder="Repeat your password" />
+          <button class="pass-toggle" onclick="togglePass('su-pass2', this)">👁</button>
+        </div>
+      </div>
+      <label style="display:flex;align-items:flex-start;gap:0.6rem;font-size:0.82rem;color:var(--gray);margin-bottom:1.2rem;cursor:pointer;">
+        <input type="checkbox" id="su-terms" style="accent-color:var(--gold);margin-top:2px;" />
+        I agree to the <a href="#" style="color:var(--gold);margin:0 0.2rem;">Terms of Service</a> and <a href="#" style="color:var(--gold);margin-left:0.2rem;">Privacy Policy</a>
+      </label>
+      <button class="btn-primary auth-btn" onclick="signupUser()">Create Account →</button>
+
+      <div class="auth-divider"><span>or sign up with</span></div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="socialLogin('Google')">🔵 Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')">🔷 Facebook</button>
+      </div>
+
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-visual-content">
+        <div style="font-size:5rem;margin-bottom:1.5rem;">🛍️</div>
+        <h3 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-bottom:1rem;">Join <span style="color:var(--gold)">50,000+</span><br/>Tech Lovers</h3>
+        <ul class="auth-perks">
+          <li>🎁 Get GHS 20 off your first order</li>
+          <li>🚀 Free express shipping on signup</li>
+          <li>🔔 Early access to new arrivals</li>
+          <li>🏆 Earn loyalty points on every purchase</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================== -->
+<!-- PAGE: ADMIN DASHBOARD                                  -->
+<!-- ===================================================== -->
+<div class="page" id="page-admin">
+  <div style="display:flex;min-height:calc(100vh - 70px);">
+
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="admin-brand">⚙️ Admin Panel</div>
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-item active" onclick="adminTab('dashboard',this)">📊 Dashboard</a>
+        <a href="#" class="admin-nav-item" onclick="adminTab('orders',this)">📦 Orders & Payments</a>
+        <a href="#" class="admin-nav-item" onclick="adminTab('products',this)">📱 Products</a>
+        <a href="#" class="admin-nav-item" onclick="adminTab('reviews',this)">⭐ Reviews</a>
+        <a href="#" class="admin-nav-item" onclick="adminTab('users',this)">👥 Users</a>
+      </nav>
+      <button onclick="adminLogout()" style="margin:2rem 1rem 0;background:none;border:1px solid rgba(231,76,60,0.3);color:#e74c3c;padding:0.6rem 1rem;border-radius:6px;cursor:pointer;font-family:Inter,sans-serif;font-size:0.85rem;width:calc(100% - 2rem);">🚪 Logout</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+
+      <!-- DASHBOARD TAB -->
+      <div class="admin-tab active" id="atab-dashboard">
+        <h2 class="admin-page-title">📊 Dashboard Overview</h2>
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">💰</div>
+            <div class="admin-stat-num" id="stat-revenue">$0</div>
+            <div class="admin-stat-label">Total Revenue</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">📦</div>
+            <div class="admin-stat-num" id="stat-orders">0</div>
+            <div class="admin-stat-label">Total Orders</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">⏳</div>
+            <div class="admin-stat-num" id="stat-pending">0</div>
+            <div class="admin-stat-label">Pending Payments</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon">👥</div>
+            <div class="admin-stat-num" id="stat-users">0</div>
+            <div class="admin-stat-label">Registered Users</div>
+          </div>
+        </div>
+        <div style="background:var(--dark2);border:1px solid var(--dark3);border-radius:10px;padding:1.5rem;margin-top:1.5rem;">
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:0.9rem;color:var(--gold);margin-bottom:1rem;">RECENT ORDERS</h3>
+          <div id="admin-recent-orders"><p style="color:var(--gray);font-size:0.9rem;">No orders yet.</p></div>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="admin-tab" id="atab-orders">
+        <h2 class="admin-page-title">📦 Orders & Payment Approvals</h2>
+        <div class="admin-filter-bar">
+          <button class="admin-filter-btn active" onclick="filterOrders('all',this)">All</button>
+          <button class="admin-filter-btn" onclick="filterOrders('pending',this)">⏳ Pending</button>
+          <button class="admin-filter-btn" onclick="filterOrders('approved',this)">✅ Approved</button>
+          <button class="admin-filter-btn" onclick="filterOrders('rejected',this)">❌ Rejected</button>
+        </div>
+        <div id="admin-orders-list"></div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div class="admin-tab" id="atab-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <h2 class="admin-page-title" style="margin:0;">📱 Manage Products</h2>
+          <button class="btn-primary" onclick="openAddProduct()">+ Add New Product</button>
+        </div>
+
+        <!-- Add/Edit Product Form -->
+        <div id="product-form-wrap" style="display:none;background:var(--dark2);border:1px solid rgba(212,175,55,0.2);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;">
+          <h3 id="product-form-title" style="font-family:'Orbitron',sans-serif;font-size:0.9rem;color:var(--gold);margin-bottom:1.2rem;">ADD NEW PRODUCT</h3>
+          <input type="hidden" id="pf-id" />
+          <div class="form-row">
+            <div class="form-group"><label>Product Name *</label><input type="text" id="pf-name" placeholder="e.g. Samsung Galaxy S24" /></div>
+            <div class="form-group"><label>Brand *</label><input type="text" id="pf-brand" placeholder="e.g. Samsung" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Category *</label>
+              <select id="pf-cat"></select>
+            </div>
+            <div class="form-group"><label>Badge</label>
+              <select id="pf-badge">
+                <option value="">None</option>
+                <option value="new">New</option>
+                <option value="hot">Hot</option>
+                <option value="sale">Sale</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Price ($) *</label><input type="number" id="pf-price" placeholder="999" /></div>
+            <div class="form-group"><label>Old Price ($)</label><input type="number" id="pf-oldprice" placeholder="1099 (optional)" /></div>
+          </div>
+          <div class="form-group"><label>Image URL</label><input type="text" id="pf-img" placeholder="https://..." /></div>
+          <div class="form-group"><label>Specs (short)</label><input type="text" id="pf-specs" placeholder="e.g. 6.7" · 108MP · 256GB" /></div>
+          <div class="form-group"><label>Description</label><textarea id="pf-desc" placeholder="Product description..." style="width:100%;background:var(--dark3);border:1px solid rgba(212,175,55,0.15);color:var(--white);padding:0.75rem;border-radius:6px;font-family:Inter,sans-serif;font-size:0.9rem;min-height:80px;outline:none;resize:vertical;"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Display</label><input type="text" id="pf-display" placeholder='6.7" AMOLED' /></div>
+            <div class="form-group"><label>Camera</label><input type="text" id="pf-camera" placeholder="108MP Triple" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>RAM</label><input type="text" id="pf-ram" placeholder="8GB" /></div>
+            <div class="form-group"><label>Storage</label><input type="text" id="pf-storage" placeholder="256GB" /></div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:0.5rem;">
+            <button class="btn-primary" onclick="saveProduct()">💾 Save Product</button>
+            <button class="btn-outline" onclick="cancelProductForm()">Cancel</button>
+          </div>
+        </div>
+
+        <div id="admin-products-table"></div>
+      </div>
+
+      <!-- REVIEWS TAB -->
+      <div class="admin-tab" id="atab-reviews">
+        <h2 class="admin-page-title">⭐ Customer & Product Reviews</h2>
+        <div id="admin-reviews-list"></div>
+      </div>
+
+      <!-- USERS TAB -->
+      <div class="admin-tab" id="atab-users">
+        <h2 class="admin-page-title">👥 Registered Users</h2>
+        <div id="admin-users-list"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
